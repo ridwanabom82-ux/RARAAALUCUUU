@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Lucu dan Aesthetic</title>
+    <style>
+        /* Atur latar belakang dengan gambar */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-image: url('https://files.catbox.moe/s8gwsm.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Gaya untuk teks "raraaw" */
+        .raraaw {
+            position: absolute;
+            font-size: 20px;
+            color: #ff66cc;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            animation: float 10s ease-in-out infinite;
+        }
+
+        /* Gaya untuk emoji love */
+        .love {
+            position: absolute;
+            font-size: 30px;
+            animation: moveLove 5s linear infinite;
+        }
+
+        /* Animasi untuk teks "raraaw" melayang */
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        /* Animasi bergerak untuk emoji love */
+        @keyframes moveLove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(calc(100vw), calc(100vh));
+            }
+        }
+
+        /* Efek untuk melemparkan emoji love di posisi acak */
+        .love, .raraaw {
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body>
+    <script>
+        // Fungsi untuk menambahkan banyak teks raraaw
+        function createRaraaw() {
+            const body = document.body;
+            for (let i = 0; i < 50; i++) {
+                const raraawText = document.createElement('div');
+                raraawText.classList.add('raraaw');
+                raraawText.textContent = "raraaw";
+                raraawText.style.left = Math.random() * window.innerWidth + 'px';
+                raraawText.style.top = Math.random() * window.innerHeight + 'px';
+                raraawText.style.animationDuration = (Math.random() * 5 + 5) + 's'; // Durasi acak
+                body.appendChild(raraawText);
+            }
+        }
+
+        // Fungsi untuk menambahkan banyak emoji love
+        function createLoveEmoji() {
+            const body = document.body;
+            for (let i = 0; i < 30; i++) {
+                const loveEmoji = document.createElement('div');
+                loveEmoji.classList.add('love');
+                loveEmoji.textContent = "❤️💖";
+                loveEmoji.style.left = Math.random() * window.innerWidth + 'px';
+                loveEmoji.style.top = Math.random() * window.innerHeight + 'px';
+                loveEmoji.style.fontSize = Math.random() * 20 + 20 + 'px'; // Ukuran acak
+                body.appendChild(loveEmoji);
+            }
+        }
+
+        // Panggil fungsi untuk membuat teks raraaw dan emoji love
+        window.onload = function() {
+            createRaraaw();
+            createLoveEmoji();
+        };
+    </script>
+</body>
+</html>
